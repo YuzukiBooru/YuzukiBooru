@@ -6,7 +6,7 @@ plugins {
 
 group = "dev.yuzuki"
 version = "0.0.1-SNAPSHOT"
-description = "ArisBooru"
+description = "YuzukiBooru"
 
 java {
     toolchain {

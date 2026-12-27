@@ -1,1 +1,1 @@
-rootProject.name = "ArisBooru"
+rootProject.name = "YuzukiBooru"
