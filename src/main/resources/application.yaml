@@ -1,3 +1,13 @@
 spring:
   application:
     name: YuzukiBooru
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/yuzukibooru}
+    username: ${DB_USERNAME:yuzuki}
+    password: ${DB_PASSWORD}
+    driverClassName: org.postgresql.Driver
+  flyway:
+      locations: classpath:db/migration
+  docker:
+    compose:
+      enabled: false

@@ -1,9 +1,20 @@
 services:
   postgres:
-    image: 'postgres:latest'
+    image: 'postgres:18-alpine' #メジャー固定
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      - 'POSTGRES_DB=yuzukibooru'
+      - 'POSTGRES_USER=yuzuki'
+      - 'POSTGRES_PASSWORD=blablabla'
     ports:
-      - '5432'
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - yuzuki-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yuzuki -d yuzukibooru"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  yuzuki-pgdata:
+
