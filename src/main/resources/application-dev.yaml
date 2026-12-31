@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD:blablabla} #後に追加するか?
+logging:
+  level:
+    org.flywaydb: INFO
+    org.springframework.jdbc.core: DEBUG
+app:
+  cookie:
+    secure: false
